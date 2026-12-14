@@ -32,3 +32,14 @@ model Session {
   refreshToken        String?
   refreshTokenExpires DateTime?
 }
+
+model AssetLink {
+  id        Int      @id @default(autoincrement())
+  shop      String
+  assetId   String
+  productId String
+  mediaId   String?
+  createdAt DateTime @default(now())
+
+  @@unique([shop, assetId])
+}
